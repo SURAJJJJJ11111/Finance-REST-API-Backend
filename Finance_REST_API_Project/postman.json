@@ -1,0 +1,555 @@
+{
+  "info": {
+    "name": "Finance API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "password",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\":\"user\",\"password\":\"{{password}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Login succeeds\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"token\",pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/customers",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/customers",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST /api/customers",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/customers",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"owner\": \"user\", \"name\": \"Demo\", \"amount\": 100}"
+        }
+      }
+    },
+    {
+      "name": "GET /api/customers/{id}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/customers/1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PUT /api/customers/{id}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/customers/1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"owner\": \"user\", \"name\": \"Demo\", \"amount\": 100}"
+        }
+      }
+    },
+    {
+      "name": "DELETE /api/customers/{id}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/customers/1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /api/loans",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/loans",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST /api/loans",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/loans",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"owner\": \"user\", \"name\": \"Demo\", \"amount\": 100}"
+        }
+      }
+    },
+    {
+      "name": "GET /api/loans/{id}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/loans/1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PUT /api/loans/{id}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/loans/1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"owner\": \"user\", \"name\": \"Demo\", \"amount\": 100}"
+        }
+      }
+    },
+    {
+      "name": "DELETE /api/loans/{id}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/loans/1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /api/portfolios",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/portfolios",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST /api/portfolios",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/portfolios",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"owner\": \"user\", \"name\": \"Demo\", \"amount\": 100}"
+        }
+      }
+    },
+    {
+      "name": "GET /api/portfolios/{id}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/portfolios/1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PUT /api/portfolios/{id}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/portfolios/1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"owner\": \"user\", \"name\": \"Demo\", \"amount\": 100}"
+        }
+      }
+    },
+    {
+      "name": "DELETE /api/portfolios/{id}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/portfolios/1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /api/expenses",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/expenses",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST /api/expenses",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/expenses",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"owner\": \"user\", \"name\": \"Demo\", \"amount\": 100}"
+        }
+      }
+    },
+    {
+      "name": "GET /api/expenses/{id}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/expenses/1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PUT /api/expenses/{id}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/expenses/1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"owner\": \"user\", \"name\": \"Demo\", \"amount\": 100}"
+        }
+      }
+    },
+    {
+      "name": "DELETE /api/expenses/{id}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/expenses/1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /api/budgets",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/budgets",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST /api/budgets",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/budgets",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"owner\": \"user\", \"name\": \"Demo\", \"amount\": 100}"
+        }
+      }
+    },
+    {
+      "name": "GET /api/budgets/{id}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/budgets/1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PUT /api/budgets/{id}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/budgets/1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"owner\": \"user\", \"name\": \"Demo\", \"amount\": 100}"
+        }
+      }
+    },
+    {
+      "name": "DELETE /api/budgets/{id}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/budgets/1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Market price",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/market/adjusted-price",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Price succeeds\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unauthenticated failure",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/loans"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Unauthorized\",()=>pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

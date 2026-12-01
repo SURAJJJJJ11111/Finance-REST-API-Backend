@@ -1,0 +1,3 @@
+package com.example.finance;
+import org.springframework.web.bind.annotation.*; import org.springframework.jdbc.core.JdbcTemplate; import org.springframework.cache.annotation.Cacheable; import org.springframework.stereotype.Service;
+@RestController public class MarketController {private final MarketService service; public MarketController(MarketService s){service=s;} @GetMapping("/api/market/adjusted-price") public String price(){return service.price();}} @Service class MarketService {private final JdbcTemplate db; MarketService(JdbcTemplate db){this.db=db;} @Cacheable("marketPrice") public String price(){return db.queryForObject("SELECT (raw_price/split_factor)::text FROM stock_prices WHERE symbol='DEMO' ORDER BY price_date DESC LIMIT 1",String.class);}}
